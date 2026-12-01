@@ -22,7 +22,11 @@ jobs:
       - name: Instalar Rust estável
         uses: dtolnay/rust-toolchain@stable
       - name: Instalar dependências JavaScript
-        run: npm install
+        run: npm ci
+      - name: Executar testes
+        run: npm test
+      - name: Validar compilação web
+        run: npm run build
       - name: Compilar Tauri para Windows
         uses: tauri-apps/tauri-action@v0
         env:
