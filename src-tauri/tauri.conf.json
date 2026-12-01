@@ -17,6 +17,7 @@
   "bundle": {
     "active": true,
     "targets": ["nsis", "msi"],
+    "icon": ["icons/icon.ico"],
     "windows": { "webviewInstallMode": { "type": "offlineInstaller" } }
   }
 }
