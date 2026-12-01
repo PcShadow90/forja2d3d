@@ -1,0 +1,10 @@
+{
+  "name": "Forja2D3D — Workbench local",
+  "short_name": "Forja2D3D",
+  "lang": "pt-PT",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0e1318",
+  "theme_color": "#10151b",
+  "description": "Workbench local-first para competências 2D, 3D, programação e fabrico."
+}

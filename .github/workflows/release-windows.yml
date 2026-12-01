@@ -1,0 +1,47 @@
+name: Compilar instalador Windows
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Obter código
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Instalar Rust estável
+        uses: dtolnay/rust-toolchain@stable
+      - name: Instalar dependências JavaScript
+        run: npm install
+      - name: Compilar Tauri para Windows
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: .
+          tagName: ${{ github.ref_name }}
+          releaseName: 'Forja2D3D ${{ github.ref_name }}'
+          releaseBody: 'Instaladores Windows gerados automaticamente pelo GitHub Actions.'
+          releaseDraft: true
+          prerelease: true
+      - name: Juntar instaladores num ZIP
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path release | Out-Null
+          Copy-Item -Recurse -ErrorAction SilentlyContinue src-tauri/target/release/bundle/* release/
+          Compress-Archive -Path release/* -DestinationPath Forja2D3D-Windows-${{ github.sha }}.zip -Force
+      - name: Guardar ZIP Windows
+        uses: actions/upload-artifact@v4
+        with:
+          name: Forja2D3D-Windows
+          path: Forja2D3D-Windows-${{ github.sha }}.zip

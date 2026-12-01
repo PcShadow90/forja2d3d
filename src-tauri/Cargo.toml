@@ -1,0 +1,23 @@
+[package]
+name = "forja2d3d"
+version = "0.1.0"
+description = "Workbench local-first Forja2D3D"
+authors = ["Forja2D3D"]
+edition = "2021"
+
+[lib]
+name = "forja2d3d_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.4", features = [] }
+
+[dependencies]
+tauri = { version = "2.8", features = [] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+panic = "abort"
+strip = true
+opt-level = "s"
